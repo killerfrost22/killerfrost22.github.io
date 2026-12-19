@@ -27,7 +27,7 @@ On touch screens and narrow windows, the screenshots sit inside their rows. With
 ## Content rules
 
 - Every fact comes from one of these sources: Joseph himself, his résumé, the UMD CS article on his RISE Grant (May 2025), or the project's own README or live site.
-- Private repos (Iribe Modeling, Main Admin Modeling, hrmwebcam, Cabinet) get no repository links. The building models are shown only through exterior renders, with no floor plans, room numbers, or interior layouts.
+- Private repos (Iribe Modeling, Main Admin Modeling, hrmwebcam, Cabinet) get no repository links. The building models are shown only from outside, with no floor plans, room numbers, or interior layouts: Iribe through a render, Main Admin through its 3D viewer in `/main-admin/`, which loads the print's six exterior color parts.
 - The only contact detail is yzaojoseph@gmail.com. Don't add a phone number or home address.
 - The page is personal, not official. It has no UMD logos or seals, and nothing on it implies that the university endorses it.
 
@@ -36,5 +36,7 @@ On touch screens and narrow windows, the screenshots sit inside their rows. With
 GitHub Pages serves the `master` branch from the repository root. The `.nojekyll` file tells Pages to publish the files as they are, without running Jekyll. Push to `master`, and the site updates within a few minutes.
 
 Other repos are published under this address: `/superchess/`, `/hajimi/`, and `/project-tracker/`. Don't add folders with those names here.
+
+`/main-admin/` is a copy, not a repo of its own: Main Admin Modeling's `python3 tools/build_site.py --out <this repo>/main-admin` writes it. Rebuild it there and commit the folder here when the model changes.
 
 Every request stays on this site. The font (Instrument Sans, SIL Open Font License 1.1, license in `assets/fonts/OFL.txt`) and the screenshots are served from this repo, and a Content-Security-Policy in each page's `<head>` blocks anything from another origin.

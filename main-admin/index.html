@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miller Administration Building, print viewer</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="exports" content="exports/">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="viewer.css">
+<script type="module" src="viewer.js"></script>
+</head>
+<body>
+<div id="view"></div>
+<div id="panel">
+  <h1>Miller Administration Building</h1>
+  <p class="sub" id="scaleline">The print at 1:350</p>
+
+  <h2>Parts</h2>
+  <div id="parts"></div>
+  <div class="row gap">
+    <button id="allparts">Show all</button>
+    <button id="notrees">Without trees</button>
+  </div>
+  <label class="gap8"><input type="checkbox" id="onecolor"> One color (light gray PLA)</label>
+
+  <h2>View</h2>
+  <div class="row">
+    <button data-view="sw">Southwest</button>
+    <button data-view="ne">Northeast</button>
+    <button data-view="top">Above</button>
+    <button data-view="front">Mall front</button>
+  </div>
+
+  <h2>Print bed</h2>
+  <select id="bed"></select>
+  <p class="sub" id="fits"></p>
+
+  <h2>Size</h2>
+  <table id="size"></table>
+
+  <div id="status">Loading…</div>
+</div>
+<div id="compass">Mall front (west) toward −Y<br>North toward −X</div>
+
+</body>
+</html>

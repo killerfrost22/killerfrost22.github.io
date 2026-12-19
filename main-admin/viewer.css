@@ -1,0 +1,22 @@
+:root { color-scheme: light dark; --panel: rgba(250, 249, 246, 0.92); --text: #222; --muted: #666; --line: #d6d3cc; }
+@media (prefers-color-scheme: dark) { :root { --panel: rgba(32, 33, 36, 0.92); --text: #eee; --muted: #aaa; --line: #444; } }
+html, body { margin: 0; height: 100%; overflow: hidden; font: 14px/1.4 system-ui, sans-serif; color: var(--text); }
+#view { position: fixed; inset: 0; }
+#panel { position: fixed; top: 12px; left: 12px; width: 270px; max-height: calc(100% - 24px); overflow: auto;
+         background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; box-sizing: border-box; }
+h1 { font-size: 15px; margin: 0 0 2px; }
+h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 14px 0 6px; }
+.sub { color: var(--muted); font-size: 12px; margin: 0; }
+label { display: flex; align-items: center; gap: 8px; margin: 3px 0; cursor: pointer; }
+.swatch { width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(0, 0, 0, 0.25); flex: none; }
+.vol { margin-left: auto; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.row { display: flex; gap: 6px; flex-wrap: wrap; }
+button, select { font: inherit; padding: 3px 8px; border-radius: 5px; border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+td { padding: 1px 0; } td:last-child { text-align: right; }
+#status { color: var(--muted); font-size: 12px; margin-top: 10px; }
+#status.error { color: #c0392b; }
+#compass { position: fixed; right: 16px; bottom: 16px; color: var(--muted); font-size: 12px; text-align: right;
+           background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+.gap { margin-top: 6px; }
+.gap8 { margin-top: 8px; }
