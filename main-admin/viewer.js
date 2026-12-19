@@ -33,7 +33,19 @@ document.getElementById("scaleline").textContent = `The print at ${scale}`;
 const status = document.getElementById("status");
 const say = (text, error = false) => { status.textContent = text; status.classList.toggle("error", error); };
 
-const renderer = new THREE.WebGLRenderer({ antialias: true });
+// Say what went wrong on the page, where it can be seen, rather than only in the console.
+let stopped = false; // set once a message says why the model can't be shown
+addEventListener("error", (e) => { if (!stopped) say(`Something went wrong: ${e.message}`, true); });
+addEventListener("unhandledrejection", (e) => say(`Something went wrong: ${e.reason?.message || e.reason}`, true));
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true });
+} catch (error) {
+  say("This browser can't draw 3D here: WebGL is turned off or not available. Try another browser, or turn on hardware acceleration in this one.", true);
+  stopped = true;
+  throw error;
+}
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 document.getElementById("view").appendChild(renderer.domElement);
 
