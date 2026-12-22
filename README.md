@@ -35,7 +35,9 @@ Every fact, link, and screenshot works without JavaScript. Only the clock and th
 
 GitHub Pages serves the `master` branch from the repository root. The `.nojekyll` file tells Pages to publish the files as they are, without running Jekyll. Push to `master`, and the site updates within a few minutes.
 
-Other repos are published under this address: `/superchess/`, `/hajimi/`, and `/project-tracker/`. Don't add folders with those names here.
+Other repos are published under this address: `/superchess/` and `/project-tracker/`. Don't add folders with those names here.
+
+Hajimi moved to <https://twoturtles-studio.github.io/hajimi/>. Keep `hajimi/index.html` and `hajimi/court.html` here for old bookmarks. Their shared redirect forwards the query string and fragment so game invites still work. Browser saves stay on the original site.
 
 `/main-admin/` is a copy, not a repo of its own: Main Admin Modeling's `python3 tools/build_site.py --out <this repo>/main-admin` writes it. Rebuild it there and commit the folder here when the model changes.
 
