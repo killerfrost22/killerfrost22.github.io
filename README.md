@@ -1,6 +1,6 @@
 # killerfrost22.github.io
 
-The introduction page of Yizhan “Joseph” Ao (killerfrost22): his public projects, the things he has worked on, and his older repos. It's live at <https://killerfrost22.github.io/>. The long version, with the thinking behind each project, is at [yizhanao.com](https://yizhanao.com/).
+The introduction page of Yizhan “Joseph” Ao (killerfrost22): his public projects, the things he has worked on, and his older repos. It's live at <https://killerfrost22.github.io/>.
 
 The page is plain HTML and CSS with a little JavaScript. There's no framework, no build step, and no dependencies.
 
