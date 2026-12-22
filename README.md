@@ -17,17 +17,17 @@ Serve the folder instead of opening `index.html` as a file. The pages use root-r
 | To change | Edit |
 |---|---|
 | Any text, link, or project | `index.html`. Each project is one `<li class="entry">`. To add a project, copy an entry, then renumber the `entry__no` labels and the counts in the nav. |
-| A screenshot | Save 640 px and 1280 px wide WebP files in `assets/shots/` as `<name>-640.webp` and `<name>-1280.webp`, for example with `cwebp -q 78 -resize 1280 0 shot.png -o assets/shots/<name>-1280.webp`. Then update the `<img>` tag's `src`, `srcset`, `width`, `height`, and `alt`. |
+| A screenshot | Save 640 px and 1280 px wide WebP files in `assets/shots/` as `<name>-640.webp` and `<name>-1280.webp`, for example with `cwebp -q 78 -resize 1280 0 shot.png -o assets/shots/<name>-1280.webp`. Then update the `<img>` tag's `src`, `srcset`, `width`, `height`, and `alt`. If the project's name is a link, wrap the `<img>` in the same link with `tabindex="-1"`, so the keyboard stops there only once. |
 | Colors, type, spacing | The tokens at the top of `assets/site.css` |
-| The screenshots that follow the pointer, the clock, the copy button | `assets/site.js` |
+| The clock, the copy button | `assets/site.js` |
 | The not-found page | `404.html` |
 
-On touch screens and narrow windows, the screenshots sit inside their rows. With a mouse on a wide window, they float over the page when you point at a row. Every fact and link works without JavaScript. Only the floating screenshots, the clock, and the copy button need it.
+Every fact, link, and screenshot works without JavaScript. Only the clock and the copy button need it.
 
 ## Content rules
 
 - Every fact comes from one of these sources: Joseph himself, his résumé, the UMD CS article on his RISE Grant (May 2025), or the project's own README or live site.
-- Private repos (Iribe Modeling, Main Admin Modeling, hrmwebcam, Cabinet) get no repository links. The building models are shown only from outside, with no floor plans, room numbers, or interior layouts: Iribe through a render, Main Admin through its 3D viewer in `/main-admin/`, which loads the print's six exterior color parts.
+- Private repos (Iribe Modeling, Main Admin Modeling, hrmwebcam, Cabinet) get no repository links. The building models are shown only from outside, with no floor plans, room numbers, or interior layouts: Iribe through a render, Main Admin through a picture of its 3D viewer and the viewer itself in `/main-admin/`, which loads the print's six exterior color parts.
 - The only contact detail is yzaojoseph@gmail.com. Don't add a phone number or home address.
 - The page is personal, not official. It has no UMD logos or seals, and nothing on it implies that the university endorses it.
 
