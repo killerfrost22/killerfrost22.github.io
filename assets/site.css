@@ -549,10 +549,15 @@ a:hover {
   letter-spacing: -0.035em;
 }
 
-/* The padding makes even the smallest names a 44 px touch target; on an inline link it does not move the text. */
 .entry__name a {
-  padding-block: 0.2em;
   text-decoration: none;
+}
+
+/* Below 48em, Worked on's smaller names are under 44 px tall. The padding makes them 44 px touch targets; on an inline link it does not move the text. */
+@media (max-width: 47.99em) {
+  .section--small .entry__name a {
+    padding-block: 0.2em;
+  }
 }
 
 /* The arrow that marks the name as a link: shown on hover, always on touch screens. */
@@ -875,14 +880,20 @@ a:hover {
 
 /* Fills the column on phones, where the button wraps below; leaves room for the button beside it from 48em. */
 .contact__email {
-  padding-block: 0.2em;
-  margin-block: -0.2em;
   font-size: 12.6cqi;
   font-stretch: 75%;
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.035em;
   text-decoration: none;
+}
+
+/* On phones, a 44 px touch target that takes no extra room. */
+@media (max-width: 47.99em) {
+  .contact__email {
+    padding-block: 0.2em;
+    margin-block: -0.2em;
+  }
 }
 
 @media (min-width: 48em) {
@@ -970,8 +981,8 @@ a:hover {
 .repo__name {
   grid-area: name;
   justify-self: start;
-  padding-block: 0.8rem;
-  margin-block: -0.2rem;
+  padding-block: calc(0.6rem + 3px);
+  margin-block: -3px;
   font: 500 var(--t-sm) / 1.4 var(--mono);
   overflow-wrap: anywhere;
 }
