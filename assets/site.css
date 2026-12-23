@@ -549,7 +549,9 @@ a:hover {
   letter-spacing: -0.035em;
 }
 
+/* The padding makes even the smallest names a 44 px touch target; on an inline link it does not move the text. */
 .entry__name a {
+  padding-block: 0.2em;
   text-decoration: none;
 }
 
@@ -873,6 +875,8 @@ a:hover {
 
 /* Fills the column on phones, where the button wraps below; leaves room for the button beside it from 48em. */
 .contact__email {
+  padding-block: 0.2em;
+  margin-block: -0.2em;
   font-size: 12.6cqi;
   font-stretch: 75%;
   font-weight: 600;
@@ -962,10 +966,12 @@ a:hover {
   border-bottom: 1px solid var(--rule);
 }
 
+/* A touch target over 44 px tall that takes up only 0.6rem above and below the name. */
 .repo__name {
   grid-area: name;
   justify-self: start;
-  padding-block: 0.6rem;
+  padding-block: 0.8rem;
+  margin-block: -0.2rem;
   font: 500 var(--t-sm) / 1.4 var(--mono);
   overflow-wrap: anywhere;
 }
