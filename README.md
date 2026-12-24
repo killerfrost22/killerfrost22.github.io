@@ -16,7 +16,7 @@ Serve the folder instead of opening `index.html` as a file. The pages use root-r
 
 | To change | Edit |
 |---|---|
-| Any text, link, or project | `index.html`. Each project is one `<li class="entry">`. To add a project, copy an entry, then renumber the `entry__no` labels and the counts in the nav. |
+| Any text, link, or project | `index.html`. Each project is one `<li class="entry">`. To add a project, copy an entry, then renumber the `entry__no` labels and the counts in the nav. Its links say which project they belong to in hidden text, like `Play<span class="vh"> Hajimi</span>`, so a screen reader's list of links doesn't read "Play, Play, Play". |
 | A screenshot | Save 640 px and 1280 px wide WebP files in `assets/shots/` as `<name>-640.webp` and `<name>-1280.webp`, for example with `cwebp -q 78 -resize 1280 0 shot.png -o assets/shots/<name>-1280.webp`. Then update the `<img>` tag's `src`, `srcset`, `width`, `height`, and `alt`. If the project's name is a link, wrap the `<img>` in the same link with `tabindex="-1"`, so the keyboard stops there only once. |
 | Colors, type, spacing | The tokens at the top of `assets/site.css` |
 | The clock, the copy button | `assets/site.js` |
