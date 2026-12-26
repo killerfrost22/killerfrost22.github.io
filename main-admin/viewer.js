@@ -23,6 +23,18 @@ const BEDS = [
 ];
 const SCALES = ["1:300", "1:350", "1:500", "1:600"];
 
+// On a phone or tablet the controls start folded under their button, which opens and closes them; Escape closes
+// them too. Wired before the 3D view is made, so the button works where the view can't be.
+const panel = document.getElementById("panel");
+const panelToggle = document.getElementById("paneltoggle");
+const openPanel = (open) => { panel.classList.toggle("open", open); panelToggle.setAttribute("aria-expanded", open); };
+panelToggle.onclick = () => openPanel(!panel.classList.contains("open"));
+addEventListener("keydown", (e) => { // on the window: Safari doesn't focus a button that is clicked
+  if (e.key !== "Escape" || !panel.classList.contains("open") || getComputedStyle(panelToggle).display === "none") return;
+  openPanel(false);
+  panelToggle.focus();
+});
+
 // ?scale=1:500 views another scale once tools/build_print.py --scale 1:500 has written it.
 const asked = new URLSearchParams(location.search).get("scale") || "1:350";
 const scale = SCALES.includes(asked) ? asked : "1:350";
@@ -61,6 +73,23 @@ camera.up.set(0, 0, 1);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 
+// For the keyboard and screen readers: Tab reaches the view, the arrow keys pan it, Shift and the arrow keys
+// turn it, and + and - zoom.
+const canvas = renderer.domElement;
+canvas.tabIndex = 0;
+canvas.setAttribute("role", "application");
+canvas.setAttribute("aria-label", "3D view of the print. Arrow keys pan it, Shift and the arrow keys turn it, plus and minus zoom.");
+canvas.addEventListener("keydown", (e) => {
+  // Ctrl, Cmd and Alt with a key are the browser's own (Back, zoom), and OrbitControls would take them.
+  if (e.ctrlKey || e.metaKey || e.altKey) return e.stopImmediatePropagation();
+  const step = { "+": 0.85, "=": 0.85, "-": 1 / 0.85, "_": 1 / 0.85 }[e.key];
+  if (!step) return;
+  e.preventDefault();
+  camera.position.sub(controls.target).multiplyScalar(step).add(controls.target);
+  controls.update();
+});
+controls.listenToKeyEvents(canvas); // after the listener above, which keeps the browser's keys from it
+
 scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8478, 1.6));
 const sun = new THREE.DirectionalLight(0xffffff, 2.2);
 sun.position.set(-300, -450, 600); // from the southwest and high, as the previews are lit
@@ -69,11 +98,18 @@ const fill = new THREE.DirectionalLight(0xffffff, 0.6);
 fill.position.set(400, 300, 250);
 scene.add(fill);
 
+// How far off a sphere of radius 1 fills the narrower of the two fields of view, so an upright phone shows it all too.
+function fit() {
+  const half = THREE.MathUtils.degToRad(camera.fov / 2);
+  return 1 / Math.sin(Math.min(half, Math.atan(Math.tan(half) * camera.aspect)));
+}
 function resize() {
-  const w = innerWidth, h = innerHeight;
+  const w = innerWidth, h = innerHeight, was = fit();
   renderer.setSize(w, h);
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
+  // A phone turned on its side keeps the model as big against the screen's short side, however it has been turned.
+  camera.position.sub(controls.target).multiplyScalar(fit() / was).add(controls.target);
 }
 addEventListener("resize", resize);
 resize();
@@ -171,7 +207,7 @@ function look(view) {
   if (box.isEmpty()) return;
   const c = box.getCenter(new THREE.Vector3());
   const r = box.getBoundingSphere(new THREE.Sphere()).radius;
-  const d = r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 0.95;
+  const d = r * fit() * 0.95;
   // Plan south is +X and the Mall front (west) is -Y, so the southwest is (+X, -Y).
   const dir = { sw: [0.62, -0.62, 0.48], ne: [-0.62, 0.62, 0.48], top: [0, -0.001, 1], front: [0, -0.9, 0.42] }[view];
   const v = new THREE.Vector3(...dir).normalize().multiplyScalar(d);
@@ -184,8 +220,20 @@ function look(view) {
 for (const b of document.querySelectorAll("[data-view]")) b.onclick = () => look(b.dataset.view);
 
 const loader = new STLLoader();
+// Python's http.server, which the README suggests, queues only five connections and the viewer asks for six
+// parts at once, so a part that fails is asked for twice more before it counts as missing. A missing file isn't.
+async function loadPart(url) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await loader.loadAsync(url);
+    } catch (error) {
+      if (attempt === 3 || error.response?.status === 404) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 300 * attempt));
+    }
+  }
+}
 const loads = PARTS.map(([name, , rgb]) =>
-  loader.loadAsync(`${stem}-${name}.stl`).then((geometry) => {
+  loadPart(`${stem}-${name}.stl`).then((geometry) => {
     geometry.computeVertexNormals();
     const material = new THREE.MeshStandardMaterial({ roughness: 0.8, metalness: 0 });
     material.color.setRGB(...rgb, THREE.SRGBColorSpace);
@@ -200,13 +248,19 @@ const loads = PARTS.map(([name, , rgb]) =>
 
 const results = await Promise.allSettled(loads);
 const missing = PARTS.filter((_, i) => results[i].status === "rejected").map(([name]) => name);
+const absent = results.some((r) => r.reason?.response?.status === 404); // not there, so reloading won't help
 box.setFromObject(model);
 if (meshes.size === 0) {
   say(location.protocol === "file:"
     ? "Browsers won't load the STLs from a file. Serve the folder (python3 -m http.server) and open it through http://localhost:8000/."
-    : `No color parts at ${scale}. Run python3 tools/build_print.py --scale ${scale} first.`, true);
+    : absent
+      ? `There is no ${scale} model here. python3 tools/build_print.py --scale ${scale} writes it.`
+      : `Couldn't load the model at ${scale}. Check the connection and reload the page.`, true);
 } else {
-  say(missing.length ? `Couldn't load ${missing.join(", ")}.` : "Drag to turn, scroll to zoom, right-drag to pan.", missing.length > 0);
+  const hint = matchMedia("(pointer: coarse)").matches
+    ? "Drag to turn, pinch to zoom, drag with two fingers to pan."
+    : "Drag to turn, scroll to zoom, right-drag to pan.";
+  say(missing.length ? `Couldn't load ${missing.join(", ")}.${absent ? "" : " Reload the page to try again."}` : hint, missing.length > 0);
   paint();
   updateSize();
   drawBed();
