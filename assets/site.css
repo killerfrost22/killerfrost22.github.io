@@ -240,14 +240,32 @@ a:hover {
 }
 
 .nav a {
+  position: relative;
   gap: 0.3em;
   color: var(--fg-2);
   font-size: var(--t-sm);
   white-space: nowrap;
 }
 
-.nav a:hover {
+.nav a:hover,
+.nav a[aria-current] {
   color: var(--fg);
+}
+
+/* The section being read (site.js marks its link): a line under the link, drawn over the masthead's bottom rule. */
+.nav a::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc((2.75rem - var(--bar)) / 2 - 1px);
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.4s var(--ease);
+}
+
+.nav a[aria-current]::after {
+  transform: none;
 }
 
 .nav__count {
@@ -255,6 +273,10 @@ a:hover {
   margin-top: 0.85rem;
   font: 0.625rem / 1 var(--mono);
   color: var(--muted);
+}
+
+.nav a[aria-current] .nav__count {
+  color: var(--accent);
 }
 
 @media (max-width: 29.99em) {

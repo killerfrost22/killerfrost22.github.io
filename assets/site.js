@@ -13,6 +13,26 @@ if (clock) {
   clock.hidden = false;
 }
 
+// The nav marks the section being read: the one across a line 40% of the way down the window.
+const marks = [];
+for (const link of document.querySelectorAll('.nav a[href^="#"]')) {
+  const section = document.getElementById(link.hash.slice(1));
+  if (section) marks.push([link, section]);
+}
+if (marks.length && 'IntersectionObserver' in window) {
+  const mark = () => {
+    const line = innerHeight * 0.4;
+    for (const [link, section] of marks) {
+      const { top, bottom } = section.getBoundingClientRect();
+      if (top <= line && bottom > line) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+  };
+  // The thin band only reports when a section's edge crosses the line; mark() then picks the one section across it.
+  const observer = new IntersectionObserver(mark, { rootMargin: '-40% 0px -59% 0px' });
+  for (const [, section] of marks) observer.observe(section);
+}
+
 // The button that copies the email address.
 const copy = document.querySelector('[data-copy]');
 const copyStatus = document.querySelector('[data-copy-status]');
