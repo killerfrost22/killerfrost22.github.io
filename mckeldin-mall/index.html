@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>McKeldin Mall, a scale model</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="robots" content="noindex">
+<meta name="mckeldin-mall" content="built">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Walk McKeldin Mall at the University of Maryland in 3D, from McKeldin Library to the Main Administration Building. A personal project by Joseph Ao.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="mall.css?v=8f9f867e7e">
+<script type="module" src="mall.js?v=8f9f867e7e"></script>
+</head>
+<body>
+<a class="skip" href="#building">Skip the 3D walk</a>
+
+<main>
+<div class="walk" id="walk">
+  <div class="stage" id="stage">
+    <div class="view" id="view"></div>
+    <div class="labels" id="labels"></div>
+    <p class="notice" id="notice" role="status">Setting out the model…</p>
+
+    <div class="ruler" id="ruler">
+      <p class="reading"><span id="feet">0 ft</span><span id="clock">10:00 AM</span></p>
+      <nav class="scale" id="scale" aria-label="Stops along the Mall"><span class="here" id="here"></span></nav>
+    </div>
+
+    <section class="explore" id="explore" aria-label="Explore the model" hidden>
+      <button class="close" id="close" type="button">Back to the walk</button>
+      <div class="plate info" id="info" role="status" hidden></div>
+      <div class="plate dials" id="dials">
+        <div class="shots" role="group" aria-label="Go to">
+          <button type="button" data-shot="all">Whole Mall</button>
+          <button type="button" data-shot="library">Library</button>
+          <button type="button" data-shot="fountain">Fountain</button>
+          <button type="button" data-shot="admin">Main Admin</button>
+        </div>
+        <div class="dial">
+          <label for="year">Year</label><output id="yearout" for="year">Today</output>
+          <button type="button" id="play">Watch it fill in</button>
+          <input id="year" type="range" min="1890" max="2026" value="2026" step="1">
+        </div>
+        <div class="dial">
+          <label for="hour">Time of day</label><output id="hourout" for="hour">4:00 PM</output>
+          <input id="hour" type="range" min="7.5" max="18.5" value="16" step="0.25">
+        </div>
+        <p class="fine" id="yearnote">Only what still stands is shown, with today’s walks and trees. Shadows are September 22’s.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="stops" id="stops">
+    <header class="stop hero" data-ft="0" data-hour="10">
+      <div class="title">
+        <h1>McKeldin Mall</h1>
+        <p class="lede">A walk of 1,343 feet at the University of Maryland, College Park, from the library’s front doors to the Main Administration Building’s, built as a scale model.</p>
+        <p class="own">A personal project by Joseph Ao. Not an official University of Maryland page.</p>
+        <p class="go"><a class="button" href="#library">Start the walk</a> <button class="button quiet" type="button" data-open>Explore in 3D</button></p>
+      </div>
+    </header>
+
+    <section class="stop" id="library" data-ft="0" data-hour="9.5" data-name="McKeldin Library">
+      <div class="plate">
+        <h2>McKeldin Library</h2>
+        <p>The Mall starts at the library’s front doors. The building went up in 1958 and is named for Theodore R. McKeldin, governor of Maryland from 1951 to 1959.</p>
+        <p>Testudo, the bronze terrapin the Class of 1933 gave the University, has stood out front since 1965. Students rub its nose for luck. Here only its plinth is modeled.</p>
+      </div>
+    </section>
+
+    <section class="stop" id="oaks" data-ft="80" data-hour="10.5" data-name="Willow oaks">
+      <div class="plate">
+        <h2>The willow oaks</h2>
+        <p>The University Archives counted 104 willow oaks along the Mall in 2019. The double rows down each side make the allée.</p>
+        <p>There are 104 in the model too. Their rows follow an aerial photo, and their heights are guesses.</p>
+      </div>
+    </section>
+
+    <section class="stop" id="sundial" data-ft="600" data-hour="13" data-name="Sundial">
+      <div class="plate">
+        <h2>The sundial</h2>
+        <p>It was a gift from the Class of 1965, the Department of Physics and Astronomy, and friends of Uco Van Wijk, the University’s first astronomy faculty member.</p>
+        <p>The sun in the model is worked out for College Park on September 22. At about 1 PM it stands due south, so the rod’s shadow points north.</p>
+      </div>
+    </section>
+
+    <section class="stop" id="fountain" data-ft="670" data-hour="14.5" data-name="ODK Fountain">
+      <div class="plate">
+        <h2>The Omicron Delta Kappa Fountain</h2>
+        <p>Five basins, 250 feet from end to end, step down toward Main Administration. The fountain was built in 1990, when the Mall got the walks it has now.</p>
+        <p>The honor society’s chapter named it in 1997. Each tier stands for a part of campus life: scholarship, athletics, service and government, journalism and media, and the arts.</p>
+      </div>
+    </section>
+
+    <section class="stop" id="peace" data-ft="1220" data-hour="15.5" data-name="Peace Garden">
+      <div class="plate">
+        <h2>The Peace Garden</h2>
+        <p>On September 12, 2001, people laid flowers along the fountain at a memorial service. The flowers were buried here, and the garden was made over them in 2003.</p>
+        <p>Its plaque reads “May Peace Prevail on Earth.”</p>
+      </div>
+    </section>
+
+    <section class="stop" id="admin" data-ft="1343" data-hour="16.5" data-name="Main Administration">
+      <div class="plate">
+        <h2>Main Administration</h2>
+        <p>The far end, built in 1940. The offices of the President and the Provost are here.</p>
+        <p>In June 2020 the Regents approved naming it for Thomas V. “Mike” Miller Jr., Class of 1964, who was president of the Maryland Senate from 1987 to 2019.</p>
+        <p><button class="button" type="button" data-open="admin">Look around it</button></p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="band" id="building">
+  <div class="made">
+    <div>
+      <h2>The building in color</h2>
+      <p>Everything else in the model is a plain block. The Main Administration Building has its columns, windows and stair because it started as a 3D print, drawn from the building’s own plans.</p>
+      <p><a href="https://killerfrost22.github.io/main-admin/">See the print by itself</a>, with its six color parts and the printer beds it fits.</p>
+    </div>
+    <figure>
+      <img src="print.webp?v=8f9f867e7e" width="1449" height="843" alt="The 1:350 print of the Main Administration Building: brick walls, white columns and stair, green copper roofs, on a base with its lawns, walks and seven trees" loading="lazy">
+    </figure>
+  </div>
+  <ol class="steps">
+    <li><h3>Plans</h3><p>Facilities Management’s sheets for the four floors gave the walls, the windows and the 14 round columns.</p></li>
+    <li><h3>Laser survey</h3><p>The county’s 2020 lidar gave the roofs, the ground, the 23 steps of the grand stair and the seven trees. The main ridge stands 15.7 m (51 ft) above the foot of the stair.</p></li>
+    <li><h3>Pavement</h3><p>The county’s pavement map set it among its walks and drives, out to Regents Drive.</p></li>
+    <li><h3>Print</h3><p>At 1:350 it is 212 mm long and takes about 197 g of filament, in one color or six.</p></li>
+  </ol>
+</section>
+
+<section class="band" id="around">
+  <h2>Around the Mall</h2>
+  <p class="lead">The University Archives puts the Mall at about 16.3 acres from building face to building face, and says only the Oval at Ohio State is larger. These are the buildings on it today, in the order they went up. Pick one to find it on the plan.</p>
+  <div class="around">
+    <div class="planbox">
+<!-- plan -->
+<svg id="plan" viewBox="0 0 588 322" role="img" aria-labelledby="plan-t">
+<title id="plan-t">Site plan of McKeldin Mall, north up: McKeldin Library at the west end, the Main Administration Building at the east end, and the buildings along both sides</title>
+<path class="p-lawn" d="M164 253L160.5 255.5L150.5 256.5L149.5 255L150 244.5L150.5 243.5L158 243L166 246L167.5 247.5L167.5 249.5ZM221.5 238L218.5 238L219 239.5L208 239.5L197.5 226L216 226L221.5 233.5ZM160.5 240L149.5 233.5L142 227L141 225L185 225.5L185 239.5L167 240.5ZM187.5 236.5L187.5 226L194 226L204.5 239.5L187.5 239ZM136.5 224.5L146 234.5L146 240.5L137.5 241L136 240.5L125.5 231.5L122.5 230.5L111 230.5L109.5 229L109 224ZM99.5 223.5L99.5 229L97.5 230.5L85.5 230.5L90 219ZM102 219.5L102 216L106.5 216L106.5 219.5ZM118 210L130.5 220.5L109 220L109 216L111 214.5L111 213.5L109 212L109 198.5L109.5 198.5ZM102 213.5L102.5 196L106.5 196L106.5 213.5ZM102.5 194L102.5 179.5L106.5 179.5L107 194ZM102.5 177L102.5 170L107 170L107 177ZM118 124L179.5 219.5L177.5 221L136 220.5L129.5 216.5L120.5 209L115.5 203L109.5 192.5L109.5 170L117.5 170L116.5 179L125 179L125 171.5L122 171.5L122 157.5L125 157.5L125 149.5L117 149.5L117.5 158.5L109.5 158.5L109.5 139.5L112.5 132ZM214 152L216 160.5L216 172L212.5 185L207 194.5L199.5 203L191.5 218.5L187.5 217L187.5 112.5L189.5 112L194 121.5L202 131.5L211 145ZM185 112.5L185 217L181.5 218.5L175.5 209L120 121.5L127 114L136.5 108.5L177 108.5L180 110.5ZM103 148.5L103 133L107 133L107 148.5ZM103 131L103 115L107.5 115L107.5 131ZM100.5 121.5L98.5 119L94 115L100.5 114.5ZM118.5 119.5L111.5 108.5L128 108L128.5 109ZM103 112.5L103 108.5L107.5 108.5L107.5 112ZM91.5 99.5L100.5 99.5L100.5 105.5L94 109.5L92.5 109L91.5 102.5L89 99L89 97.5L91.5 97.5ZM113.5 99L113.5 98L128.5 97.5L153 87.5L177.5 104L110.5 104L110.5 99ZM190 104L182.5 104L161.5 90L161.5 87.5L217.5 87L218 90.5ZM247 227L257.5 237L257.5 239L253.5 239L253 248L236.5 248L236.5 239L234.5 239L234 233.5L239.5 227ZM275 227.5L277 228.5L277 238.5L274.5 241L266 241L252 227L270 227ZM283.5 226.5L291.5 226.5L296 229.5L299.5 233.5L300 236L293 241L284 241L281 239.5L281 231ZM340 230.5L342 228.5L355 227.5L368.5 236.5L368.5 238.5L340 238ZM334 238L318.5 238L320 233.5L326 229L326.5 227.5L332 227.5L334 230ZM302.5 237L316.5 227.5L324 227.5L310.5 238L303 238ZM231 233.5L225 233.5L219.5 226.5L236.5 226.5ZM217.5 182.5L223 192L238 209.5L244 219L240 222L195.5 221.5L194 220L195.5 216L201 204.5L210 194L216.5 183ZM288 213.5L285 211L282 210.5L282 184L283 180.5L286 175.5L291 171.5L296 170.5L338 170.5L333.5 220L330 223.5L289 223L288 223ZM289 164L297 164L297 168L289 168ZM375.7 163.3L375.7 163.3L375.7 163.3L375.8 163.4L375.8 163.4L375.8 163.4L375.8 163.4L375.8 163.5L375.8 163.5L375.8 169L375.8 169L375.8 169.1L375.8 169.1L375.8 169.1L375.8 169.1L375.7 169.2L375.7 169.2L375.7 169.2L375.7 169.2L375.7 169.3L375.6 169.3L375.6 169.3L375.6 169.3L375.6 169.3L375.5 169.3L375.5 169.3L301.5 168.8L301.5 168.8L301.4 168.8L301.4 168.8L301.4 168.8L301.4 168.8L301.3 168.7L301.3 168.7L301.3 168.7L301.3 168.7L301.3 168.7L301.2 168.6L301.2 168.6L301.2 168.6L301.2 168.6L301.2 168.5L301.2 168.5L301.2 163L301.2 163L301.2 162.9L301.2 162.9L301.2 162.9L301.2 162.9L301.3 162.8L301.3 162.8L301.3 162.8L301.3 162.8L301.3 162.7L301.4 162.7L301.4 162.7L301.4 162.7L301.4 162.7L301.5 162.7L301.5 162.7L375.5 163.2L375.5 163.2L375.6 163.2L375.6 163.2L375.6 163.2L375.6 163.2L375.7 163.3L375.7 163.3ZM258.5 223L252.5 219L246 218.5L242.5 211L224.5 189L221 182L219.5 175.5L218.5 164L219.5 153L223.5 144.5L238.5 124.5L245 112L252 111.5L256 109L276 108.5L277 110.5L276.5 135L276.5 153L271.5 158.5L271.1 159.9L270.8 160.5L270.5 161L270.2 161.6L270 162.2L269.8 162.8L269.7 163.4L269.6 164L269.5 164.7L269.5 165.3L269.5 165.9L269.5 166L269.5 166.2L269.6 166.6L269.7 167.2L269.8 167.8L270 168.4L270.1 168.7L271 172.5L276 178L276 210.5L273.5 210.5L270.5 213L270.5 220.5L273.5 220.5L273.5 214L276 214L275.5 221L273.5 223ZM286.1 169.3L285.9 169.7L285.5 170.2L285.2 170.6L284.9 171L284.5 171.3L284.1 171.6L283.6 172L283.2 172.2L282.7 172.5L282.3 172.7L281.8 172.9L281.3 173L280.8 173.1L280.2 173.2L279.7 173.3L279.2 173.3L278.7 173.3L278.2 173.2L277.6 173.1L277.1 173L276.6 172.9L276.1 172.7L275.7 172.5L275.2 172.2L274.8 172L274.3 171.6L273.9 171.3L273.5 171L273.2 170.6L272.9 170.2L272.5 169.7L272.3 169.3L272 168.8L271.8 168.4L271.6 167.9L271.5 167.4L271.4 166.9L271.3 166.3L271.2 165.8L271.2 165.3L271.2 164.8L271.3 164.3L271.4 163.7L271.5 163.2L271.6 162.7L271.8 162.2L272 161.8L272.3 161.3L272.5 160.9L272.9 160.4L273.2 160L273.5 159.6L273.9 159.3L274.3 159L274.8 158.6L275.2 158.4L275.7 158.1L276.1 157.9L276.6 157.7L277.1 157.6L277.6 157.5L278.2 157.4L278.7 157.3L279.2 157.3L279.7 157.3L280.2 157.4L280.8 157.5L281.3 157.6L281.8 157.7L282.3 157.9L282.7 158.1L283.2 158.4L283.6 158.6L284.1 159L284.5 159.3L284.9 159.6L285.2 160L285.5 160.4L285.9 160.9L286.1 161.3L286.4 161.8L286.6 162.2L286.8 162.7L286.9 163.2L287 163.7L287.1 164.3L287.2 164.8L287.2 165.3L287.2 165.8L287.1 166.3L287 166.9L286.9 167.4L286.8 167.9L286.6 168.4L286.4 168.8ZM282.5 137L305 108.5L327.5 108.5L332 113L338 161.5L295 161.5L289.5 159L286.5 156.5L283 149.5ZM225 137.5L217.5 151.5L216 150.5L213.5 144.5L206.5 133L197 121L192.5 110.5L194.5 108.5L239 108.5L242.5 111L238 121ZM283 108L301 108L301 110L284 131.5L283 131.5ZM323.5 104.5L323.5 105.5L308 105L307 103.5L311.5 95L312.5 95L316.5 99ZM329.5 94.5L329.5 97L333 96.5L333 101L333 104L331.5 104.5L327.5 104.5L317.5 97L317.5 94.5ZM304 92.5L303.5 95L306.5 94.5L308 97L304 104.5L294 104.5L283.5 104.5L282.5 103.5L282.5 95L283.5 92.5ZM271 93L278.5 93L278 103.5L276.5 104.5L249 104.5L256.5 90.5L259.5 89.5ZM206.5 98.5L228.5 88.5L237.5 87L249.5 87L251 87.5L252.5 90L252.5 92L246.5 104L196.5 104.5L196.5 103.5ZM303 87.5L303 88.5L301 89.5L287.5 89.5L285 88.5L287.5 80.5L300 86.5ZM409.5 238.5L409.5 237L421.5 228.5L426 228.5L427.5 230L427.5 238.5ZM390 237L390 228.5L395.5 228.5L403 236.5L403 238.5L391 238ZM387.5 228L388 237.5L387 238.5L375 238.5L375 236.5L383 228ZM416 228.5L415.5 229.5L406 236L400 229L400 228.5ZM361 229L362 228L379 228.5L372 236ZM436.5 224.5L433.5 220.5L429 220L411.5 194.5L398 173L472 225ZM393 171L426.5 221L423.5 224.5L390.5 224L390 171.5ZM341 220L383.5 171L388 171L388 192.5L388 224L345.5 224ZM339.5 218L338.5 219L335.5 219.5L337 204.5L340.5 170.5L381 171ZM471.9 161L472.2 161.2L472.5 161.5L472.8 161.8L473 162.1L473.3 162.4L473.5 162.7L473.6 163.1L473.8 163.5L473.9 163.8L473.9 164.2L474 164.6L474 165L474 165.4L473.9 165.8L473.9 166.2L473.8 166.5L473.6 166.9L473.5 167.3L473.3 167.6L473 167.9L472.8 168.2L472.5 168.5L472.2 168.8L471.9 169L471.6 169.3L471.3 169.5L470.9 169.6L470.5 169.8L470.5 169.8L476 225L400 171L401.5 169L402 166.5L401.5 163.5L400 162L464.5 110L469.5 160L469.8 160.1L470.2 160.1L470.5 160.2L470.9 160.4L471.3 160.5L471.6 160.7ZM345 121L380.5 162L340 161.5L334.5 112.5L337.5 112.5ZM393.5 162L390 162L390 113.5L391 109.5L423.5 109.5L427 112.5L397.5 156ZM339.5 112L342.5 109.5L386 109L387.5 112.5L388 162L384 162ZM398.5 160L429.5 113.5L435 112.5L437.5 110L456 109L454.5 116L444 124.5ZM455.5 94.5L458 97L454 105.5L435 106L435 94.5ZM406.5 95.5L407 94.5L426 94L426 105.5L422.5 105.5ZM359.5 105L377 94.5L383.5 94.5L387.5 98.5L387.5 104L386.5 105ZM390.5 105L390 98L394.5 94.5L400 94L418.5 105ZM371 95.5L355 105L340 105L339 103.5L339 96.5L343 96.5L343 94.5L371 94ZM428.5 94L432.5 94L432.5 102.5L428.5 102.5ZM378 86L376.5 84L395 84L395 90L393.5 91.5L384 91.5Z"/>
+<path class="p-walk" d="M478 320.5L481.5 318L481.5 256L481.5 243.5L480 243L480 195.5L477.5 193.5L477.5 183L475.5 181L480.1 176.9L484 180.5L481.5 183L481.5 190.5L483.5 193L483.5 244.5L483 308.5L483.2 320.9L482.5 322L477.8 322ZM109 98L109 97.5L112 97.5L112 96.5L128.2 96L153.2 85.8L160 90.4L160 86L218.8 85.5L219.6 90.9L228.1 87.1L237.4 85.5L249.7 85.5L252 86.3L254.1 89.7L259.5 87.9L271.2 91.5L282.5 91.5L286.6 78.4L300.6 85.1L304.5 86.4L304.5 91L305.8 91L305.3 93.5L316 93.5L316 93L331 93L331 95.3L341.5 93.8L341.5 93L380.9 92.3L373.5 82.5L396.5 82.5L396.5 92.8L400.3 92.5L405 95.2L406.1 93L426 92.5L427 92.5L427.5 92.5L427.5 92.5L434 92.5L434 93L456.1 93L459.8 96.7L454.7 107.6L457.9 107.4L456.3 114.7L465.7 107.1L471.1 160.4L470.9 160.4L470.5 160.2L470.2 160.1L469.8 160.1L469.5 160L464.5 110L400 162L401.5 163.5L402 166.5L401.5 169L400 171L476 225L470.5 169.8L470.5 169.8L470.9 169.6L471.3 169.5L471.6 169.3L471.9 169.1L477.7 226.6L477.7 227.2L477.7 227.2L477.8 228.1L475.6 226.6L435.7 226L431.5 220.3L433.5 220.5L436.5 224.5L472 225L398 173L411.5 194.5L429 220L429 240L404.5 240L404.5 240.1L388.2 239.4L387.6 240L370 240L370 240L339.5 239.5L312.4 239.5L302.1 239.5L300.9 237.2L293.5 242.5L283.6 242.5L278 239.7L275.1 242.5L265.4 242.5L263.4 240.5L254.9 240.5L254.4 249.5L235.2 249.5L235.2 247.8L235 247.8L235 240.5L233.1 240.5L232.6 235L223 235L223 239.5L220.6 239.5L221.1 241L207.6 241L207.6 241.1L186.5 240.5L186.5 240.9L169 241.9L169 250.1L165 254.1L161 257L149.8 258.1L148 255.4L148.6 241.8L137.3 242.5L135.2 241.8L124.7 232.8L122.3 232L110.4 232L105.1 226.7L98 232L83.3 232L89.2 217L100.3 222.2L100.5 214.5L100.5 213.5L100.5 213.5L101 196L101 168.5L120.5 168.5L120.5 160L108 160L108 150L101.5 150L101.5 125.2L97.4 120L90.4 113.8L91.7 113.7L90.1 103.1L87.5 99.5L87.5 96L93 96L93 98ZM291 171.5L286 175.5L283 180.5L282 184L282 210.5L285 211L288 213.5L288 223L289 223L330 223.5L330.4 223.1L337 231.4L343.8 224.5L339.2 220.4L331.9 221.6L333.5 220L338 170.5L296 170.5ZM293.7 224.6L302.8 235L317.7 224.9ZM286.9 171.2L286.5 171.7L286.1 172.2L285.6 172.6L285.1 173L284.6 173.4L284.1 173.7L283.5 174L282.9 174.3L282.3 174.5L281.7 174.7L281.1 174.8L280.5 174.9L279.8 175L279.2 175L278.6 175L277.9 174.9L277.3 174.8L276.7 174.7L276.1 174.5L275.5 174.3L274.9 174L274.3 173.7L273.8 173.4L280.9 181.1L284.9 174.5L287.5 172.4L287.5 170.3L287.3 170.7ZM276.7 155.9L277.3 155.8L277.9 155.7L278.6 155.6L279.2 155.6L279.8 155.6L280.5 155.7L281.1 155.8L281.7 155.9L282.3 156.1L282.9 156.3L283.5 156.6L284 156.9L284.6 157.2L285.1 157.6L285.6 158L286.1 158.4L286.5 158.9L286.9 159.4L287.3 159.9L287.5 160.3L287.5 159.3L285.3 157.5L281.5 149.8L275.5 156.3L276.1 156.1ZM286.5 225L286.5 212.8L277.5 211.3L277.5 214.1L276.7 225ZM109 134.4L117.9 121.4L109 107.4ZM149.5 255L150.5 256.5L160.5 255.5L164 253L167.5 249.5L167.5 247.5L166 246L158 243L150.5 243.5L150 244.5ZM221.5 238L221.5 233.5L216 226L197.5 226L208 239.5L219 239.5L218.5 238ZM160.5 240L167 240.5L185 239.5L185 225.5L141 225L142 227L149.5 233.5ZM204.5 239.5L194 226L187.5 226L187.5 236.5L187.5 239ZM137.5 241L146 240.5L146 234.5L136.5 224.5L109 224L109.5 229L111 230.5L122.5 230.5L125.5 231.5L136 240.5ZM85.5 230.5L97.5 230.5L99.5 229L99.5 223.5L90 219ZM102 216L102 219.5L106.5 219.5L106.5 216ZM109 220L130.5 220.5L118 210L109.5 198.5L109 198.5L109 212L111 213.5L111 214.5L109 216ZM102.5 196L102 213.5L106.5 213.5L106.5 196ZM102.5 179.5L102.5 194L107 194L106.5 179.5ZM102.5 170L102.5 177L107 177L107 170ZM125 157.5L122 157.5L122 171.5L125 171.5L125 179L116.5 179L117.5 170L109.5 170L109.5 192.5L115.5 203L120.5 209L129.5 216.5L136 220.5L177.5 221L179.5 219.5L118 124L112.5 132L109.5 139.5L109.5 158.5L117.5 158.5L117 149.5L125 149.5ZM191.5 218.5L199.5 203L207 194.5L212.5 185L216 172L216 160.5L214 152L211 145L202 131.5L194 121.5L189.5 112L187.5 112.5L187.5 217ZM181.5 218.5L185 217L185 112.5L180 110.5L177 108.5L136.5 108.5L127 114L120 121.5L175.5 209ZM103 133L103 148.5L107 148.5L107 133ZM103 115L103 131L107.5 131L107.5 115ZM98.5 119L100.5 121.5L100.5 114.5L94 115ZM111.5 108.5L118.5 119.5L128.5 109L128 108ZM103 108.5L103 112.5L107.5 112L107.5 108.5ZM100.5 105.5L100.5 99.5L91.5 99.5L91.5 97.5L89 97.5L89 99L91.5 102.5L92.5 109L94 109.5ZM113.5 99L110.5 99L110.5 104L177.5 104L153 87.5L128.5 97.5L113.5 98ZM218 90.5L217.5 87L161.5 87.5L161.5 90L182.5 104L190 104ZM253.5 239L257.5 239L257.5 237L247 227L239.5 227L234 233.5L234.5 239L236.5 239L236.5 248L253 248ZM275 227.5L270 227L252 227L266 241L274.5 241L277 238.5L277 228.5ZM296 229.5L291.5 226.5L283.5 226.5L281 231L281 239.5L284 241L293 241L300 236L299.5 233.5ZM340 238L368.5 238.5L368.5 236.5L355 227.5L342 228.5L340 230.5ZM334 238L334 230L332 227.5L326.5 227.5L326 229L320 233.5L318.5 238ZM310.5 238L324 227.5L316.5 227.5L302.5 237L303 238ZM225 233.5L231 233.5L236.5 226.5L219.5 226.5ZM240 222L244 219L238 209.5L223 192L217.5 182.5L216.5 183L210 194L201 204.5L195.5 216L194 220L195.5 221.5ZM297 164L289 164L289 168L297 168ZM375.5 163.2L375.5 163.2L301.5 162.7L301.5 162.7L301.4 162.7L301.4 162.7L301.4 162.7L301.4 162.7L301.3 162.7L301.3 162.8L301.3 162.8L301.3 162.8L301.3 162.8L301.2 162.9L301.2 162.9L301.2 162.9L301.2 162.9L301.2 163L301.2 163L301.2 168.5L301.2 168.5L301.2 168.6L301.2 168.6L301.2 168.6L301.2 168.6L301.3 168.7L301.3 168.7L301.3 168.7L301.3 168.7L301.3 168.7L301.4 168.8L301.4 168.8L301.4 168.8L301.4 168.8L301.5 168.8L301.5 168.8L375.5 169.3L375.5 169.3L375.6 169.3L375.6 169.3L375.6 169.3L375.6 169.3L375.7 169.3L375.7 169.2L375.7 169.2L375.7 169.2L375.7 169.2L375.8 169.1L375.8 169.1L375.8 169.1L375.8 169.1L375.8 169L375.8 169L375.8 163.5L375.8 163.5L375.8 163.4L375.8 163.4L375.8 163.4L375.8 163.4L375.7 163.3L375.7 163.3L375.7 163.3L375.7 163.3L375.7 163.3L375.6 163.2L375.6 163.2L375.6 163.2L375.6 163.2ZM270.5 213L273.5 210.5L276 210.5L276 178L271 172.5L270.1 168.7L270 168.4L269.8 167.8L269.7 167.2L269.6 166.6L269.5 166.2L269.5 166L269.5 165.9L269.5 165.3L269.5 164.7L269.6 164L269.7 163.4L269.8 162.8L270 162.2L270.2 161.6L270.5 161L270.8 160.5L271.1 159.9L271.5 158.5L276.5 153L276.5 135L277 110.5L276 108.5L256 109L252 111.5L245 112L238.5 124.5L223.5 144.5L219.5 153L218.5 164L219.5 175.5L221 182L224.5 189L242.5 211L246 218.5L252.5 219L258.5 223L273.5 223L275.5 221L276 214L273.5 214L273.5 220.5L270.5 220.5ZM287.2 165.8L287.2 165.3L287.2 164.8L287.1 164.3L287 163.7L286.9 163.2L286.8 162.7L286.6 162.2L286.4 161.8L286.1 161.3L285.9 160.9L285.5 160.4L285.2 160L284.9 159.6L284.5 159.3L284.1 159L283.6 158.6L283.2 158.4L282.7 158.1L282.3 157.9L281.8 157.7L281.3 157.6L280.8 157.5L280.2 157.4L279.7 157.3L279.2 157.3L278.7 157.3L278.2 157.4L277.6 157.5L277.1 157.6L276.6 157.7L276.1 157.9L275.7 158.1L275.2 158.4L274.8 158.6L274.3 159L273.9 159.3L273.5 159.6L273.2 160L272.9 160.4L272.5 160.9L272.3 161.3L272 161.8L271.8 162.2L271.6 162.7L271.5 163.2L271.4 163.7L271.3 164.3L271.2 164.8L271.2 165.3L271.2 165.8L271.3 166.3L271.4 166.9L271.5 167.4L271.6 167.9L271.8 168.4L272 168.8L272.3 169.3L272.5 169.7L272.9 170.2L273.2 170.6L273.5 171L273.9 171.3L274.3 171.6L274.8 172L275.2 172.2L275.7 172.5L276.1 172.7L276.6 172.9L277.1 173L277.6 173.1L278.2 173.2L278.7 173.3L279.2 173.3L279.7 173.3L280.2 173.2L280.8 173.1L281.3 173L281.8 172.9L282.3 172.7L282.7 172.5L283.2 172.2L283.6 172L284.1 171.6L284.5 171.3L284.9 171L285.2 170.6L285.5 170.2L285.9 169.7L286.1 169.3L286.4 168.8L286.6 168.4L286.8 167.9L286.9 167.4L287 166.9L287.1 166.3ZM327.5 108.5L305 108.5L282.5 137L283 149.5L286.5 156.5L289.5 159L295 161.5L338 161.5L332 113ZM206.5 133L213.5 144.5L216 150.5L217.5 151.5L225 137.5L238 121L242.5 111L239 108.5L194.5 108.5L192.5 110.5L197 121ZM284 131.5L301 110L301 108L283 108L283 131.5ZM323.5 104.5L316.5 99L312.5 95L311.5 95L307 103.5L308 105L323.5 105.5ZM333 96.5L329.5 97L329.5 94.5L317.5 94.5L317.5 97L327.5 104.5L331.5 104.5L333 104L333 101ZM308 97L306.5 94.5L303.5 95L304 92.5L283.5 92.5L282.5 95L282.5 103.5L283.5 104.5L294 104.5L304 104.5ZM271 93L259.5 89.5L256.5 90.5L249 104.5L276.5 104.5L278 103.5L278.5 93ZM249.5 87L237.5 87L228.5 88.5L206.5 98.5L196.5 103.5L196.5 104.5L246.5 104L252.5 92L252.5 90L251 87.5ZM303 87.5L300 86.5L287.5 80.5L285 88.5L287.5 89.5L301 89.5L303 88.5ZM427.5 238.5L427.5 230L426 228.5L421.5 228.5L409.5 237L409.5 238.5ZM391 238L403 238.5L403 236.5L395.5 228.5L390 228.5L390 237ZM383 228L375 236.5L375 238.5L387 238.5L388 237.5L387.5 228ZM400 229L406 236L415.5 229.5L416 228.5L400 228.5ZM362 228L361 229L372 236L379 228.5ZM390.5 224L423.5 224.5L426.5 221L393 171L390 171.5ZM345.5 224L388 224L388 192.5L388 171L383.5 171L341 220ZM381 171L340.5 170.5L337 204.5L335.5 219.5L338.5 219L339.5 218ZM334.5 112.5L340 161.5L380.5 162L345 121L337.5 112.5ZM393.5 162L397.5 156L427 112.5L423.5 109.5L391 109.5L390 113.5L390 162ZM384 162L388 162L387.5 112.5L386 109L342.5 109.5L339.5 112ZM398.5 160L444 124.5L454.5 116L456 109L437.5 110L435 112.5L429.5 113.5ZM435 106L454 105.5L458 97L455.5 94.5L435 94.5ZM426 105.5L426 94L407 94.5L406.5 95.5L422.5 105.5ZM386.5 105L387.5 104L387.5 98.5L383.5 94.5L377 94.5L359.5 105ZM400 94L394.5 94.5L390 98L390.5 105L418.5 105ZM355 105L371 95.5L371 94L343 94.5L343 96.5L339 96.5L339 103.5L340 105ZM432.5 94L428.5 94L428.5 102.5L432.5 102.5ZM384 91.5L393.5 91.5L395 90L395 84L376.5 84L378 86ZM478.6 26.2L476.5 27L481 40.5L482.8 40.5L483 41.5L483.5 72L481 74L481.5 91L483.5 92.5L483.5 142L481.5 144.5L481.5 152L484 155L480.4 158.4L476 153.5L477.5 152L477.5 141L480 140L480 106.5L479.5 95.5L478.5 94.5L478.5 42.5L477 34.5L474.5 28L469.5 20L466 16L456.5 9L447 5L443 4L405.5 3.5L408 0.5L409 0L411.5 0L412 1L425 1L424.8 0L447.2 0L450.5 1L460.5 6L462 7L462 9.5L471.5 19L473.9 18.5L477.5 24Z"/>
+<path class="p-road" d="M487 30.5L490 44.5L489.5 67.5L492.5 96L491 126L491 130.8L490.3 130.8L490.5 204.6L491 204.6L491 291.5L491.5 322L483.3 322L483 308.5L484 180.5L477.5 174.5L477.5 161L484 155L483.5 43.5L480 29L477.5 24L472 15.5L477 16.5L481.5 17.5Z"/>
+<path class="p-water" d="M301.5 163L301.5 168.5L375.5 169L375.5 163.5Z"/>
+<g class="p-wood"><circle cx="509.9" cy="53.3" r="4"/><circle cx="502.6" cy="106.2" r="4"/><circle cx="507.5" cy="71.8" r="4"/><circle cx="523.4" cy="123.4" r="4"/><circle cx="511.7" cy="61.7" r="4"/><circle cx="531.3" cy="117.8" r="4"/><circle cx="526.5" cy="45.2" r="4"/><circle cx="522.6" cy="61.2" r="4"/><circle cx="525.8" cy="105.9" r="4"/><circle cx="503" cy="86" r="4"/><circle cx="513.2" cy="126" r="4"/><circle cx="502.2" cy="61.5" r="4"/><circle cx="518.6" cy="41.7" r="4"/><circle cx="518" cy="113.5" r="4"/><circle cx="528.4" cy="35.9" r="4"/><circle cx="509.6" cy="117.3" r="4"/><circle cx="497.9" cy="116.5" r="4"/><circle cx="505.2" cy="97.4" r="4"/><circle cx="531.6" cy="127.4" r="4"/><circle cx="497.6" cy="92.6" r="4"/><circle cx="511.7" cy="107.6" r="4"/><circle cx="527.9" cy="54.1" r="4"/><circle cx="519.2" cy="51.3" r="4"/><circle cx="483.1" cy="219.7" r="4"/><circle cx="480.1" cy="233.1" r="4"/><circle cx="446.9" cy="242.2" r="4"/><circle cx="479.3" cy="205.1" r="4"/><circle cx="473.5" cy="186.9" r="4"/><circle cx="477.1" cy="196.1" r="4"/><circle cx="211.3" cy="246.2" r="4"/><circle cx="202" cy="247.5" r="4"/><circle cx="268" cy="83.5" r="4"/><circle cx="461.5" cy="85" r="4"/><circle cx="470.7" cy="80" r="4"/><circle cx="272.9" cy="70.1" r="4"/><circle cx="292.2" cy="86.7" r="4"/><circle cx="479" cy="107.4" r="4"/><circle cx="350.1" cy="124.9" r="4"/><circle cx="335.6" cy="123.1" r="4"/><circle cx="419.8" cy="125" r="4"/><circle cx="469.9" cy="68.3" r="4"/><circle cx="476.1" cy="88.2" r="4"/><circle cx="478.5" cy="96.6" r="4"/><circle cx="445.6" cy="123.4" r="4"/><circle cx="291.7" cy="247.8" r="4"/><circle cx="281.3" cy="244.2" r="4"/><circle cx="269.5" cy="241" r="4"/><circle cx="259.1" cy="242" r="4"/><circle cx="299.9" cy="241.8" r="4"/><circle cx="240.2" cy="86.6" r="4"/><circle cx="196.6" cy="123.4" r="4"/><circle cx="460.7" cy="316.9" r="4"/><circle cx="475.1" cy="288.7" r="4"/><circle cx="481.9" cy="251.1" r="4"/><circle cx="396.4" cy="325" r="4"/><circle cx="477.7" cy="269.1" r="4"/><circle cx="475.2" cy="299.1" r="4"/><circle cx="451.1" cy="327.4" r="4"/><circle cx="430.2" cy="326.1" r="4"/><circle cx="420.9" cy="325.3" r="4"/><circle cx="469" cy="314.9" r="4"/><circle cx="478.8" cy="280.2" r="4"/><circle cx="412.4" cy="324.9" r="4"/><circle cx="466.6" cy="305.5" r="4"/><circle cx="451.5" cy="317.1" r="4"/><circle cx="438.8" cy="323" r="4"/><circle cx="475.2" cy="308.1" r="4"/></g>
+<g class="p-oak"><circle cx="120.9" cy="98.5" r="5"/><circle cx="134.8" cy="98" r="5"/><circle cx="148.6" cy="98" r="5"/><circle cx="162.5" cy="98" r="5"/><circle cx="176.3" cy="98" r="5"/><circle cx="190.2" cy="98" r="5"/><circle cx="202" cy="97.5" r="5"/><circle cx="217.8" cy="98" r="5"/><circle cx="231.7" cy="98" r="5"/><circle cx="245.5" cy="98" r="5"/><circle cx="259.4" cy="98" r="5"/><circle cx="273.2" cy="98" r="5"/><circle cx="287.1" cy="98" r="5"/><circle cx="300.9" cy="98" r="5"/><circle cx="314.3" cy="98" r="5"/><circle cx="328.6" cy="98" r="5"/><circle cx="342.5" cy="98" r="5"/><circle cx="356.3" cy="98" r="5"/><circle cx="371.7" cy="98.5" r="5"/><circle cx="384" cy="98" r="5"/><circle cx="397.8" cy="98" r="5"/><circle cx="411.7" cy="98" r="5"/><circle cx="425" cy="98" r="5"/><circle cx="439.4" cy="98" r="5"/><circle cx="453.2" cy="98" r="5"/><circle cx="467.1" cy="98" r="5"/><circle cx="120.9" cy="113" r="5"/><circle cx="134.8" cy="113" r="5"/><circle cx="148.6" cy="113" r="5"/><circle cx="162.5" cy="113" r="5"/><circle cx="176.3" cy="113" r="5"/><circle cx="189.2" cy="113" r="5"/><circle cx="204" cy="113" r="5"/><circle cx="217.8" cy="113" r="5"/><circle cx="231.7" cy="113" r="5"/><circle cx="245.5" cy="113" r="5"/><circle cx="259.4" cy="113" r="5"/><circle cx="273.2" cy="113" r="5"/><circle cx="287.1" cy="113" r="5"/><circle cx="301.9" cy="113.5" r="5"/><circle cx="314.8" cy="113" r="5"/><circle cx="328.6" cy="113" r="5"/><circle cx="342.5" cy="113" r="5"/><circle cx="356.3" cy="113" r="5"/><circle cx="370.2" cy="113" r="5"/><circle cx="384" cy="113" r="5"/><circle cx="397.8" cy="113" r="5"/><circle cx="411.7" cy="113" r="5"/><circle cx="425.5" cy="113" r="5"/><circle cx="439.4" cy="113" r="5"/><circle cx="453.2" cy="113" r="5"/><circle cx="467.1" cy="113" r="5"/><circle cx="120.9" cy="216" r="5"/><circle cx="134.8" cy="216" r="5"/><circle cx="148.6" cy="216" r="5"/><circle cx="162.5" cy="216" r="5"/><circle cx="176.3" cy="216" r="5"/><circle cx="190.2" cy="216" r="5"/><circle cx="204" cy="216" r="5"/><circle cx="217.8" cy="216" r="5"/><circle cx="231.7" cy="216" r="5"/><circle cx="245.5" cy="216" r="5"/><circle cx="259.4" cy="216" r="5"/><circle cx="274.2" cy="216" r="5"/><circle cx="285.6" cy="216" r="5"/><circle cx="300.9" cy="216" r="5"/><circle cx="314.8" cy="216" r="5"/><circle cx="328.6" cy="216" r="5"/><circle cx="340.5" cy="216" r="5"/><circle cx="356.3" cy="216" r="5"/><circle cx="370.2" cy="216" r="5"/><circle cx="384" cy="216" r="5"/><circle cx="397.8" cy="216" r="5"/><circle cx="411.7" cy="216" r="5"/><circle cx="427" cy="216" r="5"/><circle cx="439.4" cy="216" r="5"/><circle cx="453.2" cy="216" r="5"/><circle cx="467.1" cy="216" r="5"/><circle cx="120.9" cy="229.5" r="5"/><circle cx="134.8" cy="230" r="5"/><circle cx="148.6" cy="230" r="5"/><circle cx="162.5" cy="230" r="5"/><circle cx="176.3" cy="230" r="5"/><circle cx="190.2" cy="230" r="5"/><circle cx="204" cy="230" r="5"/><circle cx="217.8" cy="230" r="5"/><circle cx="231.7" cy="230" r="5"/><circle cx="245.5" cy="230" r="5"/><circle cx="259.4" cy="230" r="5"/><circle cx="273.2" cy="230" r="5"/><circle cx="287.1" cy="230" r="5"/><circle cx="300.9" cy="230" r="5"/><circle cx="314.8" cy="230" r="5"/><circle cx="328.6" cy="230" r="5"/><circle cx="342.5" cy="230" r="5"/><circle cx="356.3" cy="230" r="5"/><circle cx="370.2" cy="230" r="5"/><circle cx="384" cy="230" r="5"/><circle cx="396.3" cy="230.5" r="5"/><circle cx="411.7" cy="230" r="5"/><circle cx="425.5" cy="230" r="5"/><circle cx="439.4" cy="230" r="5"/><circle cx="453.2" cy="230" r="5"/><circle cx="467.1" cy="230" r="5"/></g>
+<path class="p-b" data-b="chincoteague" d="M110.2 236.8L110.2 239.8L125 239.8L125 245.8L127 245.8L127 251L124.8 251L124.8 254.5L83.2 254.2L83.2 239.5L98.2 239.8L98.2 236.5Z"/>
+<path class="p-b" data-b="stjohn" d="M377.2 67.5L393.8 67.2L394 79.5L377.5 79.8ZM393.8 67.2L373.5 67.5L373.5 46.5L307.8 46.8L307.5 10.2L364 10L364.2 12.2L373.2 12.2L373.2 9.8L394 9.8L394.2 67.2Z"/>
+<path class="p-b" data-b="holzapfel" d="M315 46.8L356.5 46.5L356.5 54.8L364.2 54.8L364.5 82.5L350.2 82.5L350.5 85.8L342.5 85.8L342.5 88L329.5 88L329.5 85.8L322.2 85.8L322.2 82.8L306.8 82.8L306.8 55.2L315 55.2Z"/>
+<path class="p-b" data-b="patterson" d="M230 11.8L230 27.2L231 27.2L231 35.5L233.2 35.5L233.2 50.2L231 50.2L231 58.5L230.2 58.5L230.2 77L226.8 77L226.8 77.8L216 77.8L216 76.5L212 76.5L212 75.5L208.5 75.8L208.5 76.5L170.8 76.5L170.8 75.5L167 75.5L167 76.5L163.2 76.5L163.2 78.2L152.8 78.2L152.8 76.8L149 76.8L149 47.8L167.2 47.8L167.2 48.8L173.2 48.8L173.2 55.2L208.8 55.2L208.8 62.2L212.5 62.2L211.5 59L211.5 27.8L212.2 27.8L212.2 9.5L230 9.5Z"/>
+<path class="p-b" data-b="key" d="M235.8 250.8L240.2 250.5L240.2 253.8L260 253.8L260.2 271.8L254.2 271.8L254.2 285L236.5 285L236.5 271.8L233 271.8L233 268L222.2 268L222.2 270.2L218.8 270.2L218.8 268L216 268L216 272L195.8 272.2L195.8 254L215.8 253.8L215.8 250.5L220 250.5L220 247.2L235.8 247.2Z"/>
+<path class="p-b" data-b="woods" d="M344.2 249.8L351.2 249.8L351.2 253L365.8 252.8L365.8 274L356.8 274.2L356.8 265.2L346 265.2L346.2 283L327.9 283L327.8 265.2L317.2 265.2L317.2 274L308.2 274L308 253L323 252.8L323 249.8L329.8 249.8L330.2 247.2L343.8 247.2L343.8 248.2Z"/>
+<path class="p-b" data-b="tydings" d="M177.2 272.8L177.2 286L178.8 286L178.8 306.2L155.2 306.2L155.2 309.5L140.8 309.8L141 306.2L117.5 306.2L117.2 286.2L118.8 286.2L118.8 269.8L136.8 269.5L136.5 286.5L143 286.5L143.2 282.8L152.8 282.8L152.5 286L159.5 286.2L159.2 269.5L177.2 269.5Z"/>
+<path class="p-b" data-b="symons" d="M435 9.2L435 10.8L451.8 10.5L451.8 23.8L453.2 23.8L453.5 41L456.5 41L456.5 54.8L453.5 54.8L453.5 72L452 72L452 85L435.2 85.2L435.2 86.8L425.5 87L425.5 85.2L408.5 85.2L408.5 71L437.2 71L437 25.2L408.2 25.2L408 10.8L424.8 10.8L424.8 9.2Z"/>
+<path class="p-b" data-b="mariemount" d="M435.8 247.8L435.8 250L452.2 250L452.2 264.8L444.5 264.8L444.5 266.2L459.8 281.5L459.8 294L452 301.8L452 307.5L459.2 307.5L459.2 310.8L442.8 310.8L441.2 312.5L437.8 312.5L436.2 311L424.5 311L423 312.5L419.5 312.5L418 311L408.5 311L408.5 301.2L401 294L401 281.5L409 273.2L399.2 273.2L399 251L408.5 251.2L408.5 250.2L425 250.2L425 247.8Z"/>
+<path class="p-b" data-b="mitchell" d="M548.8 80L548.8 83.2L550.2 83.2L550.2 85L575.8 85L575.8 103L562 103L562 98.8L550 98.8L550 103L534.5 103L534.5 98.5L522.8 98.5L522.8 102.8L509 103L509 84.8L534.5 84.8L534.5 83.5L536 83.5L536 80Z"/>
+<path class="p-b" data-b="lee" d="M548.8 231L548.8 233.2L576 233L575.8 248.8L548.8 248.8L548.8 253.2L536 253.2L536 248.8L509 248.8L509 233L536.2 233L536 231Z"/>
+<path class="p-b" data-b="library" d="M89.2 137L89 157.2L97.2 157.2L97 171.5L89 171.5L88.8 191.2L90 191.2L89.8 201.5L53.5 201L53.8 191L54.8 191L54.8 189.2L49.8 189.2L49.8 192.2L22.8 191.8L22.8 190L20 190L20 185L19 185L19.2 167L20 167L20.2 160L19 159.8L19.2 142.2L20.2 142.2L20.5 137L23.2 137.2L23.2 135L49.8 135.2L49.8 138.2L55 138.5L55 136.5L54 136.5L54.2 126.5L90.5 127L90.2 137Z"/>
+<path class="p-b" data-b="health" d="M106.2 15L106 15.8L132.5 17L132.2 31.8L129.2 31.5L129 41L70.2 39.8L70.2 37L68 36.8L68.2 32.5L70.5 32.8L70.5 30.5L67.2 30.5L67.8 15.8L82.8 16L82.8 15.2L94 15.5L94 14.5Z"/>
+<path class="p-b" data-b="jimenez" d="M108.8 68L108.8 73.5L126.5 73.8L126.5 88.8L111.2 88.5L111.2 92L99.5 91.8L99.5 88.2L84.2 88L84.5 73.2L105.5 73.5L105.8 68.2L84.5 68L84.8 52.8L126.8 53.2L126.5 68.2Z"/>
+<path class="p-b" data-b="taliaferro" d="M254.2 288.5L260 288.5L260.2 303.2L239.5 303.2L239.5 301L237.2 301L237.2 306.5L235 306.5L235 309.5L220.2 309.5L220.2 306.5L218.2 306.5L218.2 301.2L216 301.2L216 303.2L195.2 303.5L195.2 288.5L196.5 288.5L196.5 285L212.8 285L212.8 291.5L215.8 291.5L215.6 285L218.6 285L218.8 288.5L236.5 288.5L236.5 285L254.2 285Z"/>
+<path class="p-b" data-b="skinner" d="M346.2 285.5L342 285.5L342 287.8L368 287.8L368 292.2L370.5 292L370.8 298.5L368 298.8L368 306.2L344.5 306.2L344.5 310.2L329.2 310.2L329.2 306.2L306 306.5L306 298.5L303.5 298.5L303.5 292L306 292L306 287.8L328 287.5L327.9 283L346.2 283Z"/>
+<path class="p-b p-admin" data-b="admin" d="M525.5 140L525.5 144.8L523.5 144.8L523.5 158L533.5 158L533.5 177.5L523.2 177.5L523.2 191L525.2 191L525.2 203L509 203L509 201.8L506.2 201.8L506.2 192.2L509 192.2L509 191L511 191L511 175.2L506.2 175.2L506.2 160.5L511 160.5L511 144.5L509.2 144.8L509.2 143.5L506.2 143.5L506.2 134L509 134L509 132.8L525.5 132.8Z"/>
+<circle class="p-f" data-f="statue" cx="105" cy="166" r="3"/>
+<circle class="p-f" data-f="sundial" cx="279.2" cy="165.3" r="6"/>
+<circle class="p-f" data-f="peace" cx="469" cy="165" r="6"/>
+</svg>
+<!-- /plan -->
+      <p class="fine">North is up. Outlines, lawns, walks and tree cover: Prince George’s County.</p>
+    </div>
+    <ol class="list" id="list"></ol>
+  </div>
+</section>
+
+<section class="band" id="facts">
+  <h2>What’s measured, what’s a guess</h2>
+  <div class="two">
+    <div>
+      <h3>Measured</h3>
+      <ul>
+        <li>The Main Administration Building’s plan, roofs, stair and site. Some of its trim is sized from a photo.</li>
+        <li>Every other building’s outline and one height for each, from the county.</li>
+        <li>The lawns, the walks and Regents Drive, to about half a meter.</li>
+        <li>The ground. It falls about 12 m from the library to Regents Drive.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Guessed</h3>
+      <ul>
+        <li>The other buildings’ roofs, and everything on their walls, which is left blank.</li>
+        <li>Each tree’s spot and size, apart from the seven at Main Administration.</li>
+        <li>The sundial, the fountain’s basins and the garden, which are simplified from an aerial photo.</li>
+        <li>Where Skinner Hall ends and Woods Hall starts, and the same for Taliaferro and Key.</li>
+      </ul>
+    </div>
+  </div>
+  <p>As a check, the two buildings’ fronts stand 1,341 ft apart in the model. The Archives gives 1,343 ft, front door to front door.</p>
+</section>
+
+<section class="band" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://exhibitions.lib.umd.edu/macmil/letm">MAC to Millennium</a>, the University Archives’ A to Z of campus history: the Mall, its buildings, <a href="https://exhibitions.lib.umd.edu/macmil/lets">the sundial</a>, <a href="https://exhibitions.lib.umd.edu/macmil/letp">the Peace Garden</a>, <a href="https://exhibitions.lib.umd.edu/macmil/letw">the willow oaks</a> and <a href="https://exhibitions.lib.umd.edu/macmil/testudo">Testudo</a></li>
+    <li><a href="https://odk.umd.edu/odk-fountain">The ODK Fountain</a>, Omicron Delta Kappa at Maryland</li>
+    <li><a href="https://facilities.umd.edu/info-resources/building-inventory/bldg-077">Building 077</a>, UMD Facilities Management: the Main Administration Building’s record. Its floor plans are the University’s.</li>
+    <li>Building outlines and heights (2023), tree cover (2020), walks and roads: Prince George’s County Planning Department (M-NCPPC), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> for the first two, simplified here</li>
+    <li>Ground heights: Maryland iMAP’s lidar elevation model. Building names checked on OpenStreetMap, © its contributors.</li>
+    <li>3D drawing: <a href="https://threejs.org/">three.js</a> (MIT). Type: Marcellus and Instrument Sans (SIL Open Font License).</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p>Made by Joseph Ao as a personal project. It isn’t an official University of Maryland page, and the University hasn’t reviewed it.</p>
+</footer>
+</body>
+</html>

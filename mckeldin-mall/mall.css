@@ -1,0 +1,194 @@
+/* The page takes its colors from the place: the pale green haze of old copper, bottle green ink, brick for Main
+   Administration alone. The 3D stage's background (scene.js, PAPER.sky) is --bg, so the model stands on the page. */
+@font-face { font-family: Marcellus; src: url(fonts/marcellus.woff2?v=8f9f867e7e) format("woff2"); font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url(fonts/instrument-sans.woff2?v=8f9f867e7e) format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --bg: #d5e2dc; --plate: #f5f9f6; --ink: #14302a; --soft: #3c5851; --line: #a5beb4; --patina: #1f6b5b; --on: #f5f9f6;
+  --brick: #96402c; --lawn: #a9c08f; --walk: #f1ede2; --road: #a7aaa5; --water: #5d8f94; --block: #fbf9f2; --edge: #6d8279; --oak: #7f9d66; --deep: #14302a; --pale: #e4f0ea;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #122523; --plate: #1b3431; --ink: #e4f0ea; --soft: #a9c4bb; --line: #37564f; --patina: #82cbb8; --on: #10211e;
+    --brick: #e2977d; --lawn: #4d6b49; --walk: #a9aa9f; --road: #55605e; --water: #3f8a92; --block: #d9d8ce; --edge: #10211e; --oak: #3f6446; --deep: #0b1816; --pale: #e4f0ea;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #122523; --plate: #1b3431; --ink: #e4f0ea; --soft: #a9c4bb; --line: #37564f; --patina: #82cbb8; --on: #10211e;
+  --brick: #e2977d; --lawn: #4d6b49; --walk: #a9aa9f; --road: #55605e; --water: #3f8a92; --block: #d9d8ce; --edge: #10211e; --oak: #3f6446; --deep: #0b1816; --pale: #e4f0ea;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.55 "Instrument Sans", system-ui, sans-serif; }
+h1, h2 { font-family: Marcellus, "Times New Roman", serif; font-weight: 400; line-height: 1.1; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.9rem, 8.2vw, 6.4rem); letter-spacing: -0.015em; line-height: 0.98; white-space: nowrap; }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); }
+h3 { font-size: 1.0625rem; font-weight: 650; margin: 0 0 0.25rem; }
+p { margin: 0.75rem 0 0; }
+a { color: var(--patina); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--patina); outline-offset: 3px; }
+.fine { font-size: 0.875rem; line-height: 1.45; color: var(--soft); }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 30; background: var(--plate); padding: 0.6rem 1rem; }
+.skip:focus { top: 1rem; }
+
+button, .button { font: 600 1rem/1.2 "Instrument Sans", system-ui, sans-serif; color: inherit; cursor: pointer; touch-action: manipulation; }
+.button {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.15rem; border: 1.5px solid var(--patina); border-radius: 3px;
+  background: var(--patina); color: var(--on); text-decoration: none;
+}
+.button.quiet { background: var(--plate); color: var(--patina); }
+.button:hover { filter: brightness(1.08); }
+
+/* The walk: the stage stays put while the stops pass over it, both in one grid cell. */
+.walk { display: grid; }
+.walk > * { grid-area: 1 / 1; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
+.view, .view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.view canvas { opacity: 0; transition: opacity 0.7s; }
+.ready .view canvas { opacity: 1; }
+.notice { position: absolute; left: 0; right: 0; top: 60svh; margin: 0; text-align: center; color: var(--soft); padding: 0 1.5rem; }
+.ready .notice { display: none; }
+
+.stops { position: relative; pointer-events: none; }
+.stop { min-height: 135vh; min-height: 135svh; padding: 0 clamp(1.1rem, 5vw, 4.5rem) 4rem; display: flex; align-items: center; }
+.stop > * { pointer-events: auto; }
+.stop[id] { scroll-margin-top: -17vh; scroll-margin-top: -17svh; }
+.hero { min-height: 100vh; min-height: 100svh; align-items: flex-start; }
+.title { padding-top: clamp(1.5rem, 6vh, 4rem); width: 100%; }
+.lede { font-size: clamp(1.0625rem, 1.5vw, 1.3rem); line-height: 1.45; max-width: 33em; margin-top: 1.1rem; }
+.own { font-size: 0.9375rem; color: var(--soft); margin-top: 0.6rem; }
+.go { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.3rem; }
+
+/* Like the engraved plate at the foot of an architect's model. */
+.plate { background: var(--plate); border-radius: 3px; padding: 1.4rem 1.5rem 1.5rem; }
+.stop .plate { width: min(24.5rem, 100%); }
+.stop h2 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); }
+
+/* How far along: the Mall itself as a ruler, a tick to every hundred feet. */
+.ruler { position: absolute; left: 0; right: 0; top: calc(100vh - 5.2rem); top: calc(100svh - 5.2rem); height: 5.2rem; padding: 0.7rem clamp(1.1rem, 5vw, 4.5rem) 0; background: var(--plate); visibility: hidden; opacity: 0; transition: opacity 0.4s; }
+.stage::after { content: ""; position: absolute; left: 0; right: 0; top: 100vh; top: 100svh; bottom: 0; background: var(--plate); opacity: 0; }
+.walking .ruler { visibility: visible; opacity: 1; }
+.walking .stage::after { opacity: 1; }
+.reading { display: flex; gap: 1rem; margin: 0 0 0.3rem; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 0.9375rem; }
+.reading #clock { font-weight: 400; color: var(--soft); }
+.scale { position: relative; height: 2.4rem; border-top: 2px solid var(--ink); background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px calc(100% * 100 / 1343)) 0 0 / 100% 6px no-repeat; }
+.scale a { position: absolute; top: 0.45rem; padding: 0.15rem 0; color: var(--soft); font-size: 0.8125rem; line-height: 1.3; text-decoration: none; white-space: nowrap; }
+.scale a[aria-current] { color: var(--ink); font-weight: 650; }
+.scale a:hover { text-decoration: underline; }
+.here { position: absolute; top: -8px; left: 0; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--brick); border: 2px solid var(--plate); }
+
+/* Names in the 3D view */
+.labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.labels button {
+  position: absolute; left: 0; top: 0; border: 0; border-radius: 2px; padding: 0.3rem 0.55rem; background: var(--plate); color: var(--ink); font-size: 0.8125rem;
+  white-space: nowrap; pointer-events: auto; will-change: transform;
+}
+.labels button::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1.5px; height: 14px; background: var(--ink); }
+.labels button[hidden] { display: none; }
+.labels button[data-key="admin"] { background: var(--brick); color: var(--on); }
+
+/* Exploring: the stage takes the whole window. */
+.exploring { overflow: hidden; }
+.exploring .stage { position: fixed; inset: 0; z-index: 20; height: auto; background: var(--bg); }
+.exploring .ruler, .exploring .stage::after { display: none; }
+.explore { position: absolute; inset: 0; pointer-events: none; }
+.explore > * { pointer-events: auto; }
+.explore[hidden], .info[hidden] { display: none; }
+.close { position: absolute; left: max(1rem, env(safe-area-inset-left)); top: max(1rem, env(safe-area-inset-top)); min-height: 2.75rem; padding: 0 1rem; border: 0; border-radius: 3px; background: var(--ink); color: var(--bg); }
+.dials { position: absolute; right: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); width: 21rem; padding: 1rem 1.1rem; }
+.info { position: absolute; right: 1rem; top: max(1rem, env(safe-area-inset-top)); width: 21rem; padding: 1rem 1.1rem 1.1rem; }
+.info h2 { font-size: 1.45rem; }
+.info p { margin-top: 0.4rem; font-size: 0.9688rem; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+.shots button, .dial button { min-height: 2.6rem; border: 1.5px solid var(--line); border-radius: 3px; background: none; font-size: 0.9375rem; padding: 0 0.6rem; white-space: nowrap; }
+.shots button:hover, .dial button:hover { border-color: var(--patina); }
+.dial { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 0.7rem; margin-top: 0.8rem; font-size: 0.9375rem; }
+.dial label { font-weight: 600; }
+.dial output { font-variant-numeric: tabular-nums; line-height: 1.25; }
+.dial label { grid-area: 1 / 1; }
+.dial output { grid-area: 1 / 2; }
+.dial button { grid-area: 1 / 3; }
+.dial input { grid-area: 2 / 1 / 3 / 4; }
+input[type="range"] { width: 100%; height: 2rem; margin: 0; accent-color: var(--patina); }
+.dials .fine { margin-top: 0.5rem; font-size: 0.8125rem; min-height: 2.9em; }
+
+/* Below the walk */
+.band, footer { padding-inline: max(clamp(1.1rem, 5vw, 2.5rem), calc((100% - 66rem) / 2)); }
+.band { padding-top: clamp(3.2rem, 7vw, 6rem); }
+#building { background: var(--deep); color: var(--pale); padding-bottom: clamp(3.2rem, 7vw, 6rem); position: relative; }
+#building a { color: #8fd6c3; }
+#building .steps li { border-color: #6fb5a2; }
+.band p { max-width: 38em; }
+.made { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+figure { margin: 0; }
+figure img { display: block; width: 100%; height: auto; }
+.steps { list-style: none; counter-reset: s; margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem; }
+.steps li { counter-increment: s; border-top: 1.5px solid var(--ink); padding-top: 0.8rem; }
+.steps h3::before { content: counter(s) ". "; }
+.steps p { margin: 0; font-size: 0.9844rem; }
+
+.around { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 3vw, 3rem); margin-top: 2rem; align-items: start; }
+.planbox { position: sticky; top: 1.5rem; }
+#plan { display: block; width: 100%; height: auto; background: color-mix(in srgb, var(--lawn) 45%, var(--bg)); }
+.p-lawn { fill: var(--lawn); } .p-walk { fill: var(--walk); } .p-road { fill: var(--road); } .p-water { fill: var(--water); }
+.p-oak { fill: var(--oak); fill-opacity: 0.8; } .p-wood { fill: var(--oak); fill-opacity: 0.45; }
+.p-b { fill: var(--block); stroke: var(--edge); stroke-width: 0.8; cursor: pointer; }
+.p-f { fill: var(--walk); stroke: var(--edge); stroke-width: 0.8; }
+.p-admin { fill: var(--brick); }
+.p-b.on { fill: var(--patina); stroke: var(--ink); stroke-width: 2; }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.list button { width: 100%; display: grid; grid-template-columns: 3.4rem 1fr; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: none; padding: 0.7rem 0.4rem; font-weight: 400; line-height: 1.45; }
+.list b { font-weight: 650; }
+.list .y { font-variant-numeric: tabular-nums; color: var(--soft); }
+.list .t { grid-column: 2; font-size: 0.9375rem; color: var(--soft); }
+.list button:hover b { text-decoration: underline; text-underline-offset: 0.18em; }
+.list button[aria-pressed="true"] { background: var(--plate); }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(1.5rem, 5vw, 4rem); margin-top: 1.6rem; }
+.two ul, .sources { margin: 0; padding: 0 0 0 1.1rem; }
+.two li, .sources li { margin-top: 0.5rem; }
+.sources { max-width: 46rem; margin-top: 1rem; font-size: 0.9688rem; }
+footer { margin-top: clamp(3rem, 7vw, 5rem); padding-top: 1.6rem; padding-bottom: max(3rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); font-size: 0.9375rem; color: var(--soft); }
+footer p { max-width: 44em; margin-top: 0.4rem; }
+
+@media (max-width: 899px) {
+  .stop { align-items: flex-end; padding-bottom: 3svh; }
+  .stop[id] { scroll-margin-top: -35svh; }
+  .hero { align-items: flex-start; padding-bottom: 0; }
+  .stop .plate { width: 100%; max-width: 32rem; padding: 1.1rem 1.2rem 1.25rem; font-size: 1rem; }
+  .title { padding-top: max(2rem, env(safe-area-inset-top)); }
+  .ruler { top: 0; height: auto; padding-top: max(0.5rem, env(safe-area-inset-top)); padding-bottom: 0.1rem; }
+  .reading { margin-bottom: 0.45rem; }
+  .stage::after { display: none; }
+  .scale { height: 0.9rem; }
+  .scale a { display: none; }
+  .made, .around, .two { grid-template-columns: minmax(0, 1fr); }
+  .planbox { position: static; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .info { left: 1rem; right: 1rem; top: calc(max(1rem, env(safe-area-inset-top)) + 3.4rem); width: auto; }
+  .dials { left: 0; right: 0; bottom: 0; width: auto; border-radius: 0; padding: 0.8rem 1rem max(0.8rem, env(safe-area-inset-bottom)); }
+  .shots { grid-template-columns: repeat(4, auto); }
+  .shots button { font-size: 0.8125rem; padding: 0 0.3rem; min-height: 2.75rem; }
+  .dial { margin-top: 0.55rem; }
+  .dial button { min-height: 2.75rem; padding: 0 0.7rem; }
+}
+@media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+@media (max-width: 899px) and (max-height: 480px) { .stop .plate { max-width: 60%; } .stop { min-height: 160svh; } }
+
+/* No 3D: the stops become a plain page, and the plan below is the picture. */
+.flat .stage { position: static; height: auto; min-height: 0; }
+.flat .walk { display: block; }
+.flat .view, .flat .labels, .flat .ruler, .flat .explore, .flat [data-open] { display: none; }
+.flat .notice { position: static; text-align: left; max-width: 70rem; margin: 0 auto; padding: 1.2rem clamp(1.1rem, 5vw, 2.5rem) 0; color: var(--ink); }
+.flat .stop { min-height: 0; padding-block: 1.2rem; max-width: 70rem; margin: 0 auto; }
+.flat .stop .plate { width: 100%; max-width: 40rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
