@@ -1130,12 +1130,69 @@ a:hover {
     --muted: #555;
     --rule: #ccc;
     --rule-2: #999;
+    --accent: #0b4f8a; /* the screen's light blue is too pale on white */
   }
 
   .masthead,
   .skip,
   .button,
-  .entry__shot {
+  .entry__shot,
+  [data-clock] {
     display: none !important;
+  }
+
+  .section {
+    padding-top: var(--s-7);
+  }
+
+  .section__head {
+    break-after: avoid;
+  }
+
+  /* Without its picture, an entry's text and links take the whole width. */
+  .entry,
+  .entry:has(.entry__shot) {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      'no kind'
+      'name name'
+      'lede lede'
+      'credit credit'
+      'stack stack'
+      'private private'
+      'links links';
+  }
+
+  .hero__links {
+    display: block;
+  }
+
+  .entry,
+  .sheet__row,
+  .repo {
+    break-inside: avoid;
+  }
+
+  /* On paper, a link that leaves the site shows its address in place of the arrow. */
+  a.ext {
+    white-space: normal;
+  }
+
+  .ext::after {
+    content: attr(href);
+    display: inline-block;
+    flex: 0 1 auto;
+    min-width: 0;
+    width: auto;
+    height: auto;
+    margin-left: 0.5em;
+    background: none;
+    -webkit-mask: none;
+    mask: none;
+    color: var(--muted);
+    font: 400 var(--t-xs) / 1.4 var(--mono);
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
