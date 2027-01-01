@@ -35,7 +35,9 @@ Every fact, link, and screenshot works without JavaScript. Only the clock, the c
 
 GitHub Pages serves the `master` branch from the repository root. The `.nojekyll` file tells Pages to publish the files as they are, without running Jekyll. Push to `master`, and the site updates within a few minutes.
 
-Other repos are published under this address: `/superchess/` and `/project-tracker/`. Don't add folders with those names here.
+`/project-tracker/` is published from another repo. Don't add a folder with that name here.
+
+Super Chess moved to <https://twoturtles-studio.github.io/superchess/>. Keep `superchess/` here for old invitations, bookmarks and offline progress. Open `/superchess/?recover=1` in the browser and profile used before the move to offer the copy again. The original stays here; online games and seat keys are never copied.
 
 Hajimi moved to <https://twoturtles-studio.github.io/hajimi/>. Keep `hajimi/index.html` and `hajimi/court.html` here for old bookmarks and invitations. Returning players can review their old progress in a new studio tab or download a save file. The original stays here. Visit `/hajimi/?recover=1` to ask again, using the same browser and profile. Voice training and custom music never transfer.
 
