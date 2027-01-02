@@ -35,7 +35,7 @@ Every fact, link, and screenshot works without JavaScript. Only the clock, the c
 
 GitHub Pages serves the `master` branch from the repository root. The `.nojekyll` file tells Pages to publish the files as they are, without running Jekyll. Push to `master`, and the site updates within a few minutes.
 
-`/project-tracker/` is published from another repo. Don't add a folder with that name here.
+`/project-tracker/` and `/qarena-status/` are published from other repos. Don't add folders with those names here.
 
 Super Chess moved to <https://twoturtles-studio.github.io/superchess/>. Keep `superchess/` here for old invitations, bookmarks and offline progress. Open `/superchess/?recover=1` in the browser and profile used before the move to offer the copy again. The original stays here; online games and seat keys are never copied.
 
